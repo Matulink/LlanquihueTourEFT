@@ -1,0 +1,25 @@
+package model;
+//Representa a un cliente de Llanquihue Tour, hereda de persona
+public class Cliente extends Persona{
+    private String origen;//
+
+    //Constructor
+
+    public Cliente(String nombre, String apellido, Rut rut, Direccion direccion,
+                   ,String correo, String telefono, String origen) {
+        super(nombre, apellido, rut, direccion,correo,telefono);
+        this.origen = origen;
+    }
+
+    //Getter y Setter
+    public String getOrigen() {
+        return origen;}
+    public void setOrigen(String origen) {
+        this.origen = origen;}
+
+    //ToString
+    @Override
+    public String toString() {
+        return "[Cliente] " + super.toString() + " | Origen: " + origen;
+    }
+}
