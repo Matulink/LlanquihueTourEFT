@@ -7,12 +7,11 @@ import java.util.Objects;
 public class Rut {
 
     private String numero;
-
-    public Rut(String numeroRUT) {
+    public Rut(String numeroRUT) {//Construye un RUT validando y normalizando el texto recibido.
         this.numero = validarYNormalizar(numeroRUT);
     }
 
-    /** Valida formato y DV. Devuelve el RUT normalizado (sin puntos, con guion). */
+    // Valida formato y DV. Devuelve el RUT normalizado (sin puntos, con guion).
     private static String validarYNormalizar(String rut) {
         if (rut == null || rut.trim().isEmpty()) {
             throw new RutInvalidoException("RUT no puede ser nulo o vacío");
@@ -25,7 +24,7 @@ public class Rut {
         String dvEsperado = calcularDv(partes[0]);
         if (!dvEsperado.equals(partes[1])) {
             throw new RutInvalidoException(
-                    "Dígito verificador incorrecto. Se esperaba " + dvEsperado + " para " + partes[0]);
+                "Dígito verificador incorrecto. Se esperaba " + dvEsperado + " para " + partes[0]);
         }
         return limpio;
     }
@@ -42,9 +41,8 @@ public class Rut {
         if (res == 10) return "K";
         return String.valueOf(res);
     }
-
+    //Devuelve el RUT normalizado
     public String getNumero() { return numero; }
-
     public void setNumero(String numero) { this.numero = validarYNormalizar(numero); }
 
     @Override

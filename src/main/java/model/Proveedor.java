@@ -1,5 +1,5 @@
 package model;
-//Representa un proveedor, heredando datos de la clase persona
+//Representa a un proveedor de servicios o insumos de Llanquihue Tour, heredando datos de la clase persona
 public class Proveedor extends Persona {
     private String servicio; // Ej: Insumos,alimentación,folletería,combustible
 

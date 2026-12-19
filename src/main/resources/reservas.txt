@@ -1,0 +1,2 @@
+1;12345678-5;1;2026-01-05;Confirmada;Tarjeta Crédito
+2;11111111-1;2;2026-02-01;Pendiente;Efectivo

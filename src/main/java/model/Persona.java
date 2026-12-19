@@ -1,7 +1,7 @@
 package model;
 
 import interfaces.Registrable;
-import util.DatoDuplicadoException;
+import util.DatoInvalidoException;
 import java.util.Objects;
 
 //Clase base que representa a una persona del sistema.
@@ -15,11 +15,12 @@ public class Persona implements Registrable {
     private String correo;
     private String telefono;
 
-    /** Regex simple para validar correo electrónico. */
+    // Regex simple para validar correo electrónico.
     private static final String REGEX_CORREO = "^[\\w._%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
-    /** Regex para teléfono chileno: 9 dígitos, opcional prefijo +56. */
+    // Regex para teléfono chileno: 9 dígitos, opcional prefijo +56.
     private static final String REGEX_TELEFONO = "^(\\+?56)?[\\s-]?9[\\d]{8}$|^[\\d]{8,12}$";
 
+    //Constructor . Construye una nueva persona con todos sus datos.
     public Persona(String nombre, String apellido, Rut rut, Direccion direccion,
                    String correo, String telefono) {
         this.nombre = nombre;
@@ -30,7 +31,7 @@ public class Persona implements Registrable {
         setTelefono(telefono);   // valida formato
     }
 
-    // ---------- getters ----------
+    // Getters
     public String getNombre() { return nombre; }
     public String getApellido() { return apellido; }
     public Rut getRut() { return rut; }
@@ -38,26 +39,29 @@ public class Persona implements Registrable {
     public String getCorreo() { return correo; }
     public String getTelefono() { return telefono; }
 
-    // ---------- setters con validación ----------
+    // Setters
     public void setNombre(String nombre) { this.nombre = nombre; }
     public void setApellido(String apellido) { this.apellido = apellido; }
     public void setRut(Rut rut) { this.rut = rut; }
     public void setDireccion(Direccion direccion) { this.direccion = direccion; }
 
+    //Asigna y valida el correo electrónico
     public void setCorreo(String correo) {
         if (correo == null || !correo.trim().matches(REGEX_CORREO)) {
-            throw new DatoDuplicadoException("Correo inválido: " + correo);
+            throw new DatoInvalidoException("Correo inválido: " + correo);
         }
         this.correo = correo.trim().toLowerCase();
     }
 
+    //Asigna y valida el teléfono
     public void setTelefono(String telefono) {
         if (telefono == null || !telefono.trim().matches(REGEX_TELEFONO)) {
-            throw new DatoDuplicadoException("Teléfono inválido: " + telefono);
+            throw new DatoInvalidoException("Teléfono inválido: " + telefono);
         }
         this.telefono = telefono.trim();
     }
 
+    //Devuelve el nombre completo
     public String getNombreCompleto() { return nombre + " " + apellido; }
 
     @Override
@@ -79,7 +83,7 @@ public class Persona implements Registrable {
                 + " | Teléfono: " + telefono;
     }
 
-    // Dos personas son iguales si comparten RUT (identificador único)
+    // Dos personas son iguales si comparten RUT
 
     @Override
     public boolean equals(Object o) {

@@ -4,7 +4,7 @@ import interfaces.Registrable;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/** Reserva realizada por un cliente sobre un paquete turístico. */
+// Reserva realizada por un cliente sobre un paquete turístico
 public class Reserva implements Registrable {
 
     private int id;
@@ -15,6 +15,7 @@ public class Reserva implements Registrable {
     private String formaPago;   // NUEVO
     private double total;
 
+    //Constructor. Construye una nueva reserva
     public Reserva(int id, Cliente cliente, PaqueteTuristico paquete,
                    LocalDate fecha, String estado, String formaPago) {
         this.id = id;
@@ -26,6 +27,7 @@ public class Reserva implements Registrable {
         this.total = (paquete != null) ? paquete.getPrecioTotal() : 0;
     }
 
+    //Getter y Setter
     public int getId() { return id; }
     public Cliente getCliente() { return cliente; }
     public PaqueteTuristico getPaquete() { return paquete; }
@@ -51,6 +53,7 @@ public class Reserva implements Registrable {
                 fecha, estado, formaPago, total);
     }
 
+    //Dos reservas son iguales si comparten el mismo id
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

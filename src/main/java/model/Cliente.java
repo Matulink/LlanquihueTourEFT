@@ -3,12 +3,12 @@ package model;
 public class Cliente extends Persona{
     private String origen;//
 
-    //Constructor
+    //Constructor. Construye un nuevo cliente
 
-    public Cliente(String nombre, String apellido, Rut rut, Direccion direccion,
+    public Cliente(String nombre, String apellido, Rut rut, Direccion direccion
                    ,String correo, String telefono, String origen) {
         super(nombre, apellido, rut, direccion,correo,telefono);
-        this.origen = origen;
+        this.origen = origen;//Origen del cliente (ciudad, país o canal de captación
     }
 
     //Getter y Setter

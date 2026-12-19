@@ -1,0 +1,2 @@
+Juan;Perez;12345678-5;Av. Principal;123;Puerto Montt;Los Lagos;juan.perez@example.com;912345678;Puerto Montt
+Maria;Soto;11111111-1;Calle Los Lagos;456;Llanquihue;Los Lagos;maria.soto@example.com;923456789;Llanquihue

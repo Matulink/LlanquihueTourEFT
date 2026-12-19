@@ -1,9 +1,9 @@
 package model;
-//Representa el servicio de guias, hereda de persona
+//Representa a un guia de Llanquihue Tour, hereda de persona
 public class Guia extends Persona {
     private String actividad; // Tipo de actividad, por ejemplo: Cultural, aventuras, gastronomico, etc
 
-    //Constructor
+    //Constructor, Construye un nuevo guía.
     public Guia(String nombre, String apellido, Rut rut, Direccion direccion,
                 String correo, String telefono, String actividad) {
         super(nombre, apellido, rut, direccion,correo,telefono);

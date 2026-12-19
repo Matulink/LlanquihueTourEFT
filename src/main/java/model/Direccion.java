@@ -1,11 +1,11 @@
 package model;
+//Representa una dirección física asociada a una persona.
 
-//Representa una dirección
 public class Direccion {
     private String calle, ciudad, region;
     private int num;
 
-    //Constructor
+    //Constructor, construye una nueva dirección.
     public Direccion(String calle, int num, String ciudad, String region) {
         this.calle = calle;
         this.num = num;
@@ -28,7 +28,7 @@ public class Direccion {
     public void setNum(int num) {
         this.num = num;}
 
-    //Genera To String para la dirección
+    //Genera To String para la dirección en formato legible
     @Override
     public String toString() {
         return calle + " " + num + "," + ciudad + ',' + region;
