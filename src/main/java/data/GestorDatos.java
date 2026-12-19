@@ -38,7 +38,8 @@ public class GestorDatos {
         cargarTodo();
     }
 
-    /*Carga todas las colecciones desde los archivos code.txt
+    /*
+    Carga todas las colecciones desde los archivos code.txt
     Si un archivo no existe, la colección correspondiente queda vacía.*/
     public void cargarTodo() {
         productos = cargarProductos();

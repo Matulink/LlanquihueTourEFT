@@ -14,16 +14,14 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Ventana principal de Llanquihue Tour.
- * Interfaz gráfica con paneles de registro apilados a la izquierda
- * y un visor de registros/reportes a la derecha.
- */
+/*Ventana principal de Llanquihue Tour.
+ Interfaz gráfica con paneles de registro apilados a la izquierda
+ y un visor de registros/reportes a la derecha.*/
 public class Graficos extends JFrame {
 
     private final GestorDatos gestor;
 
-    // ===================== FORMULARIO PERSONAS =====================
+    // FORMULARIO PERSONAS
     private final JComboBox<String> perTipo =
             new JComboBox<>(new String[]{"Cliente", "Guía", "Proveedor"});
     private final JTextField perNombre = new JTextField();
@@ -38,27 +36,27 @@ public class Graficos extends JFrame {
     private final JLabel perExtraLabel = new JLabel("Origen:");
     private final JTextField perExtra = new JTextField();
 
-    // ===================== SELECTOR DE SERVICIO =====================
+    // SELECTOR DE SERVICIO
     private final JComboBox<String> srvTipo =
             new JComboBox<>(new String[]{"Producto", "Paquete", "Reserva"});
     private final CardLayout srvCards = new CardLayout();
     private final JPanel srvFormPanel = new JPanel(srvCards);
     private final JButton srvGuardar = new JButton("Guardar Producto");
 
-    // ===================== FORMULARIO PRODUCTO =====================
+    // FORMULARIO PRODUCTO
     private final JTextField prodNombre = new JTextField();
     private final JComboBox<String> prodTipo = new JComboBox<>(new String[]{
             "Excursión", "Tour Gastronómico", "Paseo Lacustre", "Ruta Cultural"});
     private final JTextField prodPrecio = new JTextField();
     private final JTextField prodDuracion = new JTextField();
 
-    // ===================== FORMULARIO PAQUETE =====================
+    // FORMULARIO PAQUETE
     private final JTextField paqNombre = new JTextField();
     private final JTextField paqFIni = new JTextField(LocalDate.now().toString());
     private final JTextField paqFFin = new JTextField(LocalDate.now().plusDays(3).toString());
     private final JList<Producto> paqProductos = new JList<>();
 
-    // ===================== FORMULARIO RESERVA =====================
+    // FORMULARIO RESERVA
     private final JComboBox<Cliente> resCliente = new JComboBox<>();
     private final JComboBox<PaqueteTuristico> resPaquete = new JComboBox<>();
     private final JTextField resFecha = new JTextField(LocalDate.now().toString());
@@ -67,7 +65,7 @@ public class Graficos extends JFrame {
     private final JComboBox<String> resPago = new JComboBox<>(new String[]{
             "Efectivo", "Tarjeta Débito", "Tarjeta Crédito", "Transferencia"});
 
-    // ===================== PANEL DERECHO (REGISTROS) =====================
+    // PANEL DERECHO (REGISTROS)
     private final JTextArea areaRegistros = new JTextArea();
     private final JTextField filtroField = new JTextField(12);
     private final JComboBox<String> delTipo = new JComboBox<>(new String[]{
@@ -117,9 +115,7 @@ public class Graficos extends JFrame {
         mostrarReporte();
     }
 
-    /**
-     * Construye un bloque de formulario con borde titulado, grilla de campos y botón inferior.
-     */
+    //Construye un bloque de formulario con borde titulado, grilla de campos y botón inferior.
     private JPanel crearBloque(String titulo, JPanel campos, JButton boton) {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderFactory.createTitledBorder(
@@ -133,9 +129,7 @@ public class Graficos extends JFrame {
         return panel;
     }
 
-    /**
-     * Bloque para registrar Cliente, Guía o Proveedor.
-     */
+    // Bloque para registrar Cliente, Guía o Proveedor.
     private JPanel crearBloquePersona() {
         JPanel campos = new JPanel(new GridLayout(0, 2, 5, 4));
         campos.add(new JLabel("Tipo:"));
@@ -175,10 +169,10 @@ public class Graficos extends JFrame {
         return crearBloque("Registrar Persona (Cliente / Guía / Proveedor)", campos, btnGuardar);
     }
 
-    /**
-     * Bloque único para registrar Producto, Paquete o Reserva.
-     * Usa un JComboBox (srvTipo) y un CardLayout para alternar los formularios,
-     * igual que el bloque de Personas.
+    /*
+     Bloque único para registrar Producto, Paquete o Reserva.
+     Usa un JComboBox (srvTipo) y un CardLayout para alternar los formularios,
+     igual que el bloque de Personas.
      */
     private JPanel crearBloqueServicio() {
         // Panel contenedor con selector arriba y formulario dinámico debajo
@@ -212,9 +206,7 @@ public class Graficos extends JFrame {
                 contenedor, srvGuardar);
     }
 
-    /**
-     * Formulario (tarjeta) para Producto.
-     */
+    //Formulario (tarjeta) para Producto.
     private JPanel crearFormProducto() {
         JPanel campos = new JPanel(new GridLayout(0, 2, 5, 4));
         campos.add(new JLabel("Nombre:"));
@@ -228,9 +220,7 @@ public class Graficos extends JFrame {
         return campos;
     }
 
-    /**
-     * Formulario (tarjeta) para Paquete.
-     */
+    //Formulario (tarjeta) para Paquete.
     private JPanel crearFormPaquete() {
         JPanel campos = new JPanel(new BorderLayout(5, 5));
 
@@ -251,9 +241,7 @@ public class Graficos extends JFrame {
         return campos;
     }
 
-    /**
-     * Formulario (tarjeta) para Reserva.
-     */
+    //Formulario (tarjeta) para Reserva.
     private JPanel crearFormReserva() {
         JPanel campos = new JPanel(new GridLayout(0, 2, 5, 4));
         campos.add(new JLabel("Cliente:"));
@@ -269,9 +257,7 @@ public class Graficos extends JFrame {
         return campos;
     }
 
-    /**
-     * Panel derecho con el área de Registros Actuales y botón de reporte.
-     */
+    // Panel derecho con el área de Registros Actuales y botón de reporte.
     private JPanel crearPanelRegistros() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderFactory.createTitledBorder(
@@ -349,7 +335,7 @@ public class Graficos extends JFrame {
         });
     }
 
-    // ===================== ACCIONES DE GUARDADO =====================
+    // ACCIONES DE GUARDADO
 
     private void agregarPersona() {
         String tipo = (String) perTipo.getSelectedItem();
@@ -385,9 +371,7 @@ public class Graficos extends JFrame {
         }
     }
 
-    /**
-     * Despacha el guardado según el tipo de servicio seleccionado en el combo.
-     */
+    //Despacha el guardado según el tipo de servicio seleccionado en el combo.
     private void agregarServicio() {
         String tipo = (String) srvTipo.getSelectedItem();
         try {
@@ -452,8 +436,7 @@ public class Graficos extends JFrame {
         mostrarReporte();
     }
 
-    // ===================== LIMPIEZA DE FORMULARIOS =====================
-
+    // LIMPIEZA DE FORMULARIOS
     private void limpiarFormPersona() {
         perNombre.setText("");
         perApellido.setText("");
@@ -476,7 +459,7 @@ public class Graficos extends JFrame {
         paqProductos.clearSelection();
     }
 
-    // ===================== ELIMINACIÓN =====================
+    // ELIMINACIÓN
 
     private Integer parseEntero(String s) {
         try {
@@ -583,7 +566,7 @@ public class Graficos extends JFrame {
         }
     }
 
-    // ===================== ACTUALIZACIÓN DE DATOS Y REPORTE =====================
+    // ACTUALIZACIÓN DE DATOS Y REPORTE
 
     private void actualizarCombosReserva() {
         resCliente.removeAllItems();
