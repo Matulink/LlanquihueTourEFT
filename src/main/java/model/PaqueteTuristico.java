@@ -15,10 +15,14 @@ public class PaqueteTuristico implements Registrable {
     private LocalDate fechaFin;
     private final List<Producto> productos = new ArrayList<>();
 
+    private static String sanitizar(String texto) {
+        return texto == null ? "" : texto.replace(";", ",").trim();
+    }
+
     //Construye un nuevo paquete turístico sin productos
     public PaqueteTuristico(int id, String nombre, LocalDate fechaInicio, LocalDate fechaFin) {
         this.id = id;
-        this.nombre = nombre;
+        this.nombre = sanitizar(nombre);
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
     }
@@ -41,7 +45,7 @@ public class PaqueteTuristico implements Registrable {
     public LocalDate getFechaFin() { return fechaFin; }
     public List<Producto> getProductos() { return productos; }
 
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setNombre(String nombre) { this.nombre = sanitizar(nombre); }
     public void setFechaInicio(LocalDate fi) { this.fechaInicio = fi; }
     public void setFechaFin(LocalDate ff) { this.fechaFin = ff; }
 

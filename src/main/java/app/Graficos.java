@@ -125,7 +125,7 @@ public class Graficos extends JFrame {
         boton.setPreferredSize(new Dimension(100, 32));
         boton.setFont(boton.getFont().deriveFont(Font.BOLD));
         panel.add(boton, BorderLayout.SOUTH);
-        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, panel.getPreferredSize().height + 200));
+        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
         return panel;
     }
 
@@ -341,11 +341,24 @@ public class Graficos extends JFrame {
         String tipo = (String) perTipo.getSelectedItem();
         try {
             Rut rut = new Rut(perRut.getText().trim());
+            String numStr = perNum.getText().trim();
+            if (numStr.isEmpty()) {
+                throw new DatoInvalidoException("El número de dirección no puede estar vacío.");
+            }
+            int numeroDir;
+            try {
+                numeroDir = Integer.parseInt(numStr);
+            } catch (NumberFormatException ex) {
+                throw new DatoInvalidoException(
+                        "El número de dirección debe ser un número entero: " + numStr);
+            }
+
             Direccion dir = new Direccion(
                     perCalle.getText().trim(),
-                    Integer.parseInt(perNum.getText().trim()),
+                    numeroDir,
                     perCiudad.getText().trim(),
                     perRegion.getText().trim());
+
             String nombre = perNombre.getText().trim();
             String apellido = perApellido.getText().trim();
             String correo = perCorreo.getText().trim();
@@ -446,6 +459,8 @@ public class Graficos extends JFrame {
         perCalle.setText("");
         perNum.setText("");
         perExtra.setText("");
+        perCiudad.setText("");
+        perRegion.setText("");
     }
 
     private void limpiarFormProducto() {
@@ -482,6 +497,7 @@ public class Graficos extends JFrame {
 
         try {
             Integer id = parseEntero(dato);
+            String datoNorm = dato.replace(".", "").replace(" ", "").toUpperCase();
 
             if ("Cliente".equals(tipo)) {
                 Cliente c = gestor.buscarCliente(dato);
@@ -499,8 +515,10 @@ public class Graficos extends JFrame {
                 }
 
             } else if ("Guía".equals(tipo)) {
+                // Normalizamos el texto igual que lo hace la clase Rut
+
                 for (Guia g : gestor.getGuias()) {
-                    if (g.getRut().getNumero().equalsIgnoreCase(dato)
+                    if (g.getRut().getNumero().equalsIgnoreCase(datoNorm)
                             || g.getNombreCompleto().equalsIgnoreCase(dato)) {
                         eliminado = gestor.eliminarGuia(g);
                         break;
@@ -508,8 +526,9 @@ public class Graficos extends JFrame {
                 }
 
             } else if ("Proveedor".equals(tipo)) {
+
                 for (Proveedor p : gestor.getProveedores()) {
-                    if (p.getRut().getNumero().equalsIgnoreCase(dato)
+                    if (p.getRut().getNumero().equalsIgnoreCase(datoNorm)
                             || p.getNombreCompleto().equalsIgnoreCase(dato)) {
                         eliminado = gestor.eliminarProveedor(p);
                         break;
@@ -560,9 +579,6 @@ public class Graficos extends JFrame {
         } catch (DatoInvalidoException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "No se puede eliminar", JOptionPane.WARNING_MESSAGE);
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Para este tipo debe ingresar un ID numérico.");
         }
     }
 

@@ -20,11 +20,15 @@ public class Persona implements Registrable {
     // Regex para teléfono chileno: 9 dígitos, opcional prefijo +56.
     private static final String REGEX_TELEFONO = "^(\\+?56)?[\\s-]?9[\\d]{8}$|^[\\d]{8,12}$";
 
+    private static String sanitizar(String texto) {
+        return texto == null ? "" : texto.replace(";", ",").trim();
+    }
+
     //Constructor . Construye una nueva persona con todos sus datos.
     public Persona(String nombre, String apellido, Rut rut, Direccion direccion,
                    String correo, String telefono) {
-        this.nombre = nombre;
-        this.apellido = apellido;
+        this.nombre = sanitizar(nombre);
+        this.apellido = sanitizar(apellido);
         this.rut = rut;
         this.direccion = direccion;
         setCorreo(correo);       // valida formato
@@ -40,8 +44,8 @@ public class Persona implements Registrable {
     public String getTelefono() { return telefono; }
 
     // Setters
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public void setApellido(String apellido) { this.apellido = apellido; }
+    public void setNombre(String nombre) { this.nombre = sanitizar(nombre); }
+    public void setApellido(String apellido) { this.apellido = sanitizar(apellido); }
     public void setRut(Rut rut) { this.rut = rut; }
     public void setDireccion(Direccion direccion) { this.direccion = direccion; }
 

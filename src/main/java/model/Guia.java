@@ -7,12 +7,19 @@ public class Guia extends Persona {
     public Guia(String nombre, String apellido, Rut rut, Direccion direccion,
                 String correo, String telefono, String actividad) {
         super(nombre, apellido, rut, direccion,correo,telefono);
-        this.actividad = actividad;
+        this.actividad = actividad == null ? "" : actividad.replace(";", ",").trim();
     }
 
     //Getter y Setter
     public String getActividad() { return actividad; }
-    public void setActividad(String actividad) { this.actividad = actividad; }
+    public void setActividad(String actividad) {
+        this.actividad = actividad == null ? "" : actividad.replace(";", ",").trim(); }
+
+    @Override
+    public void registrar() {
+        System.out.println("Registrando guía: " + getNombreCompleto()
+                + " | Actividad: " + actividad);
+    }
 
     //ToString
     @Override

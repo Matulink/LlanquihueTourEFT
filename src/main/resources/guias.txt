@@ -1,1 +1,2 @@
 Pedro;Gomez;22222222-2;Calle Guia;789;Puerto Varas;Los Lagos;pedro.gomez@example.com;934567890;Aventura
+Francisco;Melo;4444444-5;Parque Oriente;2222;Frutillar;Los Lagos;pancho@example.com;948956879;CULTURAL

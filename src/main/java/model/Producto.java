@@ -13,11 +13,14 @@ public class Producto implements Registrable {
     private double precio;
     private int duracionHoras;
 
+    private static String sanitizar(String texto) {
+        return texto == null ? "" : texto.replace(";", ",").trim();
+    }
     //Constructor. Construye un nuevo producto.
     public Producto(int id, String nombre, String tipo, double precio, int duracionHoras) {
         this.id = id;
-        this.nombre = nombre;
-        this.tipo = tipo;
+        this.nombre = sanitizar(nombre);
+        this.tipo = sanitizar(tipo);
         this.precio = precio;
         this.duracionHoras = duracionHoras;
     }
@@ -29,8 +32,8 @@ public class Producto implements Registrable {
     public double getPrecio() { return precio; }
     public int getDuracionHoras() { return duracionHoras; }
 
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public void setTipo(String tipo) { this.tipo = tipo; }
+    public void setNombre(String nombre) { this.nombre = sanitizar(nombre); }
+    public void setTipo(String tipo) { this.tipo = sanitizar(tipo); }
     public void setPrecio(double precio) { this.precio = precio; }
     public void setDuracionHoras(int duracionHoras) { this.duracionHoras = duracionHoras; }
 

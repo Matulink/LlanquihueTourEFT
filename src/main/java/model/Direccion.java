@@ -5,12 +5,16 @@ public class Direccion {
     private String calle, ciudad, region;
     private int num;
 
+    private static String sanitizar(String texto) {
+        return texto == null ? "" : texto.replace(";", ",").trim();
+    }
+
     //Constructor, construye una nueva dirección.
     public Direccion(String calle, int num, String ciudad, String region) {
-        this.calle = calle;
+        this.calle = sanitizar(calle);
         this.num = num;
-        this.ciudad = ciudad;
-        this.region = region;
+        this.ciudad = sanitizar(ciudad);
+        this.region = sanitizar(region);
     }
     //Getter
     public String getCalle() {return calle;}
@@ -20,11 +24,11 @@ public class Direccion {
 
     //Setter
     public void setCalle(String calle) {
-        this.calle = calle;}
+        this.calle = sanitizar(calle);}
     public void setCiudad(String ciudad) {
-        this.ciudad = ciudad;}
+        this.ciudad = sanitizar(ciudad);}
     public void setRegion(String region) {
-        this.region = region;}
+        this.region = sanitizar(region);}
     public void setNum(int num) {
         this.num = num;}
 
